@@ -1,0 +1,27 @@
+{
+ "method": "STEAM",
+ "checkpoint": "./save_s2_Yelp_I20_s3/",
+ "best_valid_epoch": 192,
+ "best_valid_sum": 3.5829639510210565,
+ "users": 30431,
+ "n_items": 20033,
+ "k": 10,
+ "original": {
+  "recall@10": 0.056357004370543196,
+  "ndcg@10": 0.030412795604899047,
+  "sampled_recall@10": 0.7690184351483684,
+  "sampled_mrr@10": 0.4245032738649632
+ },
+ "corrected": {
+  "recall@10": 0.05629128191646676,
+  "ndcg@10": 0.0303493065621881,
+  "sampled_recall@10": 0.769248463737636,
+  "sampled_mrr@10": 0.42413788831670485
+ },
+ "reported": {
+  "recall@10": 0.05629128191646676,
+  "ndcg@10": 0.0303493065621881,
+  "sampled_recall@10": 0.769248463737636,
+  "sampled_mrr@10": 0.42413788831670485
+ }
+}

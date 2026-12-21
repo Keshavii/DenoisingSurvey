@@ -1,18 +1,15 @@
 # pc3 status
 
 ```
-pc3 (aura1@aura-node1)  2026-11-26 19:06:30 UTC  up since 2026-11-25 16:56:12
-code 6a15530f 16 Nov 20:44  linger yes  disk free 580G  ram used 9/62 GB swap 0 GB 
-gpu 79 %, 8454 MiB, 24564 MiB, 49
+pc3 (aura1@aura-node1)  2026-12-21 14:40:47 UTC  up since 2026-12-21 14:30:04
+code 6a15530f 16 Nov 20:44  linger yes  disk free 544G  ram used 2/62 GB swap 0 GB 
+gpu NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.
 ---- services ----
-  rq10-ssdrec-test.service     active running
   survey-kick.service          inactive dead
   survey-queue.service         inactive dead
   survey-snapshot.service      activating start
-  last snapshot: 2026-11-26 18:36:31 staged /home/aura1/survey-status/pc3 for relay (this PC has no GitHub login; a relaying PC pushes it)
+  last snapshot: 2026-12-10 00:40:50 staged /home/aura1/survey-status/pc3 for relay (this PC has no GitHub login; a relaying PC pushes it)
 ---- gpu jobs ----
-  45:57       /usr/bin/bash -lc cd ~/survey/rq10/repos/ssdrec && PATH=~/miniconda3/envs/r10-recbole/bin:$PATH python run_ssdrec_surve
-  45:57       python run_ssdrec_survey.py --dataset Beauty --sub_model SASRec
 ---- RQ4 (signal x treatment) ----
   tune yelp: 249/249 done, 0 failed so far
   picks: picks_yelp.json (83 cells)
@@ -20,7 +17,7 @@ gpu 79 %, 8454 MiB, 24564 MiB, 49
   finished: yelp_s1
   finished: yelp_s2
 ---- RQ10 (specialists) ----
-  .done markers: 51  (hsd_sports_sasrec s2_steam_yelp_i20_s1 gbsr_yelp_r2 fmlp_beauty gbsr_epinions_r1 s2_steam_sports_and_outdoors_i10_s1 s2_fmlp_beauty_i20_s1 fmlp_beauty_n0 hdsr_default s2_hsd_beauty_i20_s1 s2_hsd_beauty_n0_s1 fmlp_sports_and_outdoors s2_steam_beauty_i10_s1 s2_steam_yelp_i10_s1 s2_hsd_yelp_i10_s1 steam_beauty gbsr_douban_r1 s2_hsd_yelp_i20_s1 repro_fmlp hsd_beauty_sasrec steam_beauty_n2_20 s2_fmlp_yelp_i10_s1 s2_fmlp_sports_and_outdoors_i20_s1 s2_fmlp_beauty_n0_s1 s2_steam_sports_and_outdoors_n0_s1 gbsr_douban_r2 repro_gbsr steam_yelp_b128 steam_beauty_n3_30 fmlp_yelp repro_preferdiff gbsr_epinions_r2 s2_hsd_sports_and_outdoors_i10_s1 s2_steam_sports_and_outdoors_i20_s1 steam_beauty_n0 steam_sports_b128 gbsr_yelp_r1 s2_steam_beauty_i20_s1 s2_fmlp_sports_and_outdoors_n0_s1 s2_steam_beauty_n0_s1 s2_fmlp_yelp_n0_s1 hsd_yelp_sasrec s2_hsd_sports_and_outdoors_i20_s1 s2_fmlp_yelp_i20_s1 s2_hsd_yelp_n0_s1 s2_steam_yelp_n0_s1 repro_steam s2_hsd_sports_and_outdoors_n0_s1 s2_fmlp_beauty_i10_s1 s2_hsd_beauty_i10_s1 s2_fmlp_sports_and_outdoors_i10_s1 )
+  .done markers: 54  (hsd_sports_sasrec s2_steam_yelp_i20_s1 gbsr_yelp_r2 fmlp_beauty gbsr_epinions_r1 s2_steam_sports_and_outdoors_i10_s1 s2_fmlp_beauty_i20_s1 fmlp_beauty_n0 hdsr_default s2_hsd_beauty_i20_s1 s2_hsd_beauty_n0_s1 ssdrec_beauty_sasrec fmlp_sports_and_outdoors s2_steam_beauty_i10_s1 s2_steam_yelp_i10_s1 s2_hsd_yelp_i10_s1 steam_beauty gbsr_douban_r1 s2_hsd_yelp_i20_s1 ssdrec_yelp_sasrec repro_fmlp hsd_beauty_sasrec steam_beauty_n2_20 s2_fmlp_yelp_i10_s1 s2_fmlp_sports_and_outdoors_i20_s1 s2_fmlp_beauty_n0_s1 s2_steam_sports_and_outdoors_n0_s1 gbsr_douban_r2 repro_gbsr steam_yelp_b128 steam_beauty_n3_30 fmlp_yelp repro_preferdiff gbsr_epinions_r2 s2_hsd_sports_and_outdoors_i10_s1 s2_steam_sports_and_outdoors_i20_s1 ssdrec_sports_sasrec steam_beauty_n0 steam_sports_b128 gbsr_yelp_r1 s2_steam_beauty_i20_s1 s2_fmlp_sports_and_outdoors_n0_s1 s2_steam_beauty_n0_s1 s2_fmlp_yelp_n0_s1 hsd_yelp_sasrec s2_hsd_sports_and_outdoors_i20_s1 s2_fmlp_yelp_i20_s1 s2_hsd_yelp_n0_s1 s2_steam_yelp_n0_s1 repro_steam s2_hsd_sports_and_outdoors_n0_s1 s2_fmlp_beauty_i10_s1 s2_hsd_beauty_i10_s1 s2_fmlp_sports_and_outdoors_i10_s1 )
   last lines of ~/rq10_stage1.log:
       HSD (SASRec)  Sports_and_Outdoors  I20  s1  Recall@10 0.0193  NDCG@10 0.0089
     2026-11-09 05:43:07 [rq10-stage2] stage 2 complete: 15 runs with results (table: /home/aura1/survey/rq10/results/stage2_summary.tsv)
@@ -149,26 +146,23 @@ gpu 79 %, 8454 MiB, 24564 MiB, 49
 ---- queue log (~/survey_queue.log) ----
   0 jobs to run, 249 already done
   kept the logs of 0 failed jobs in logs/rq4_tune/failed
-  2026-11-26 17:26:28   retry pass: failed jobs of configs/rq4/jobs_tune_here.csv, one at a time
+  2026-12-21 14:30:30   retry pass: failed jobs of configs/rq4/jobs_tune_here.csv, one at a time
   0 jobs to run, 249 already done
-  2026-11-26 17:26:28 6 picks
+  2026-12-21 14:30:30 6 picks
   83 cells picked -> /home/aura1/survey/rq1/configs/rq4/best.json; incomplete: ml1m|L1|drop (0/3), ml1m|L1|reweight (0/3), ml1m|L1|relabel (0/3), ml1m|L1|resample
   83 yelp picks -> configs/rq4/picks_yelp.json
-  2026-11-26 17:26:28 7 finals [yelp] seeds [2]
+  2026-12-21 14:30:30 7 finals [yelp] seeds [2]
   169 of 350 jobs kept (datasets yelp, seeds 2)
   0 jobs to run, 338 already done
   kept the logs of 0 failed jobs in logs/rq4_final/failed
-  2026-11-26 17:26:28   retry pass: failed jobs of configs/rq4/jobs_final_yelp_s2.csv, one at a time
+  2026-12-21 14:30:30   retry pass: failed jobs of configs/rq4/jobs_final_yelp_s2.csv, one at a time
   0 jobs to run, 338 already done
-  2026-11-26 17:26:28 RQ4 done [yelp] seeds [2]
-  2026-11-26 17:26:28 [pc3-queue] PC3 queue complete: nothing left to run
+  2026-12-21 14:30:30 RQ4 done [yelp] seeds [2]
+  2026-12-21 14:30:30 [pc3-queue] PC3 queue complete: nothing left to run
 ---- recent service log lines ----
-2026-11-26T17:36:29+00:00 aura-node1 systemd[2052]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
-2026-11-26T17:36:30+00:00 aura-node1 systemd[2052]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
-2026-11-26T18:06:30+00:00 aura-node1 systemd[2052]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
-2026-11-26T18:06:30+00:00 aura-node1 systemd[2052]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
-2026-11-26T18:20:33+00:00 aura-node1 systemd[2052]: Started rq10-ssdrec-test.service - /usr/bin/bash -lc "cd ~/survey/rq10/repos/ssdrec && PATH=~/miniconda3/envs/r10-recbole/bin:\$PATH python run_ssdrec_survey.py --dataset Beauty --sub_model SASRec > ~/survey/rq10/logs/run_ssdrec_beauty_sasrec.log 2>&1".
-2026-11-26T18:36:30+00:00 aura-node1 systemd[2052]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
-2026-11-26T18:36:31+00:00 aura-node1 systemd[2052]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
-2026-11-26T19:06:30+00:00 aura-node1 systemd[2052]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
+2026-12-21T14:30:21+00:00 aura-node1 systemd[1877]: Started survey-kick.timer - Start survey-queue if idle, every 2 h.
+2026-12-21T14:30:21+00:00 aura-node1 systemd[1877]: Started survey-snapshot.timer - Survey snapshot every 30 min.
+2026-12-21T14:30:21+00:00 aura-node1 systemd[1877]: Started survey-queue.service - Survey unattended queue (pc3).
+2026-12-21T14:30:30+00:00 aura-node1 systemd[1877]: survey-queue.service: Consumed 25.375s CPU time.
+2026-12-21T14:40:47+00:00 aura-node1 systemd[1877]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 ```
