@@ -1,14 +1,14 @@
 # pc2 status
 
 ```
-pc2 (anurag@home)  2026-12-22 11:39:44 IST  up since 2026-12-21 20:00:04
+pc2 (anurag@home)  2026-12-22 12:10:44 IST  up since 2026-12-21 20:00:04
 code 6a15530f 16 Nov 20:44  linger yes  disk free 825G  ram used 4/62 GB swap 0 GB 
-gpu 0 %, 358 MiB, 24564 MiB, 42
+gpu 14 %, 358 MiB, 24564 MiB, 42
 ---- services ----
   survey-kick.service          inactive dead
   survey-queue.service         inactive dead
   survey-snapshot.service      activating start
-  last snapshot: 2026-12-22 11:08:48 push ok (defda54f; pc2 pc3)
+  last snapshot: 2026-12-22 11:39:48 push ok (ab403daf; pc2 pc3)
 ---- gpu jobs ----
 ---- RQ4 (signal x treatment) ----
   tune ml1m: 273/273 done, 0 failed so far
@@ -149,12 +149,12 @@ gpu 0 %, 358 MiB, 24564 MiB, 42
   2026-12-22 10:37:51 [pc2-queue] RQ10 noise seed 2 (log ~/rq10_seeds.log, peer aura1@10.100.97.71)
   2026-12-22 10:37:55 [pc2-queue] PC2 queue complete: RQ4 ML-1M and RQ10 seed 2 finished
 ---- recent service log lines ----
-2026-12-22T10:37:43+05:30 home systemd[2004]: Finished survey-kick.service - Start survey-queue if it is not running.
-2026-12-22T10:37:48+05:30 home systemd[2004]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
-2026-12-22T10:37:48+05:30 home systemd[2004]: survey-snapshot.service: Consumed 1.152s CPU time.
 2026-12-22T10:37:55+05:30 home systemd[2004]: survey-queue.service: Consumed 20.834s CPU time.
 2026-12-22T11:08:43+05:30 home systemd[2004]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 2026-12-22T11:08:48+05:30 home systemd[2004]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
 2026-12-22T11:08:48+05:30 home systemd[2004]: survey-snapshot.service: Consumed 1.088s CPU time.
 2026-12-22T11:39:43+05:30 home systemd[2004]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
+2026-12-22T11:39:48+05:30 home systemd[2004]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
+2026-12-22T11:39:48+05:30 home systemd[2004]: survey-snapshot.service: Consumed 1.003s CPU time.
+2026-12-22T12:10:43+05:30 home systemd[2004]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 ```
