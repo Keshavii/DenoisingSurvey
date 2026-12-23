@@ -1,23 +1,23 @@
 # pc2 status
 
 ```
-pc2 (anurag@home)  2026-12-23 22:16:44 IST  up since 2026-12-21 20:00:04
-code 6a15530f 16 Nov 20:44  linger yes  disk free 818G  ram used 8/62 GB swap 0 GB 
-gpu 100 %, 10392 MiB, 24564 MiB, 61
+pc2 (anurag@home)  2026-12-23 22:47:44 IST  up since 2026-12-21 20:00:04
+code 6a15530f 16 Nov 20:44  linger yes  disk free 815G  ram used 8/62 GB swap 0 GB 
+gpu 100 %, 12816 MiB, 24564 MiB, 60
 ---- services ----
   survey-kick.service          inactive dead
   survey-queue.service         inactive dead
   survey-snapshot.service      activating start
-  last snapshot: 2026-12-23 21:45:49 push ok (01c90f99; pc2 pc3)
+  last snapshot: 2026-12-23 22:16:48 push ok (fd2c2ac1; pc2 pc3)
 ---- gpu jobs ----
-  13:36       bash -c python -m rq1kit.drrl --lr2 0.0001 --lr_mult 1 --renyi_omega 1.1 --renyi_margin 0.8 --data data/adressa --train
-  13:36       python -m rq1kit.drrl --lr2 0.0001 --lr_mult 1 --renyi_omega 1.1 --renyi_margin 0.8 --data data/adressa --train_file tr
-  08:14       bash -c python -m rq1kit.drrl --loss sl --lr_mult 10 --ssm_temp 0.12 --data data/adressa --train_file train_RQ5N2_30_s3
-  08:14       python -m rq1kit.drrl --loss sl --lr_mult 10 --ssm_temp 0.12 --data data/adressa --train_file train_RQ5N2_30_s3.tsv --m
-  07:01       bash -c python -m rq1kit.adt --method tce --drop_rate 0.1 --num_gradual 1000 --data data/adressa --train_file train_RQ5
-  07:01       python -m rq1kit.adt --method tce --drop_rate 0.1 --num_gradual 1000 --data data/adressa --train_file train_RQ5N2_30_s3
-  00:39       bash -c python -m rq1kit.bod --lr_mult 0.1 --generator_lr 0.01 --weight_uniformity 0.5 --data data/adressa --train_file
-  00:39       python -m rq1kit.bod --lr_mult 0.1 --generator_lr 0.01 --weight_uniformity 0.5 --data data/adressa --train_file train_R
+  22:26       bash -c python -m rq1kit.deca --C_1 1000 --C_2 10 --alpha 1 --data data/adressa --train_file train_RQ5N2_30_s3.tsv --mo
+  22:26       python -m rq1kit.deca --C_1 1000 --C_2 10 --alpha 1 --data data/adressa --train_file train_RQ5N2_30_s3.tsv --model ligh
+  06:40       bash -c python -m rq1kit.sgl --ssl_reg 0.05 --ssl_temp 0.5 --ssl_ratio 0.2 --data data/adressa --train_file train_RQ5N2
+  06:40       python -m rq1kit.sgl --ssl_reg 0.05 --ssl_temp 0.5 --ssl_ratio 0.2 --data data/adressa --train_file train_RQ5N2_30_s3.t
+  01:45       bash -c python -m rq1kit.backbone --loss bce --data data/adressa --train_file train_RQ5N2_50_s3.tsv --model lightgcn --
+  01:45       python -m rq1kit.backbone --loss bce --data data/adressa --train_file train_RQ5N2_50_s3.tsv --model lightgcn --lr 0.001
+  00:45       bash -c python -m rq1kit.dcf --drop_rate 0.2 --num_gradual 30000 --time_step 3 --schedule_epochs 100 --relabel_ratio 0.
+  00:45       python -m rq1kit.dcf --drop_rate 0.2 --num_gradual 30000 --time_step 3 --schedule_epochs 100 --relabel_ratio 0.09 --co_
 ---- RQ4 (signal x treatment) ----
   tune ml1m: 273/273 done, 0 failed so far
   picks: picks_ml1m.json (91 cells)
@@ -157,12 +157,12 @@ gpu 100 %, 10392 MiB, 24564 MiB, 61
   2026-12-23 20:53:51 [pc2-queue] RQ10 noise seed 2 (log ~/rq10_seeds.log, peer aura1@10.100.97.71)
   2026-12-23 20:53:55 [pc2-queue] PC2 queue complete: RQ4 ML-1M and RQ10 seed 2 finished
 ---- recent service log lines ----
-2026-12-23T20:53:55+05:30 home systemd[2004]: survey-queue.service: Consumed 20.824s CPU time.
-2026-12-23T21:14:43+05:30 home systemd[2004]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
-2026-12-23T21:14:49+05:30 home systemd[2004]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
 2026-12-23T21:14:49+05:30 home systemd[2004]: survey-snapshot.service: Consumed 1.275s CPU time.
 2026-12-23T21:45:43+05:30 home systemd[2004]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 2026-12-23T21:45:49+05:30 home systemd[2004]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
 2026-12-23T21:45:49+05:30 home systemd[2004]: survey-snapshot.service: Consumed 1.483s CPU time.
 2026-12-23T22:16:43+05:30 home systemd[2004]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
+2026-12-23T22:16:48+05:30 home systemd[2004]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
+2026-12-23T22:16:48+05:30 home systemd[2004]: survey-snapshot.service: Consumed 1.422s CPU time.
+2026-12-23T22:47:43+05:30 home systemd[2004]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 ```
