@@ -1,23 +1,24 @@
 # pc2 status
 
 ```
-pc2 (anurag@home)  2026-12-24 02:55:44 IST  up since 2026-12-21 20:00:04
+pc2 (anurag@home)  2026-12-24 03:26:44 IST  up since 2026-12-21 20:00:04
 code 6a15530f 16 Nov 20:44  linger yes  disk free 809G  ram used 8/62 GB swap 0 GB 
-gpu 100 %, 5160 MiB, 24564 MiB, 66
+gpu 100 %, 6400 MiB, 24564 MiB, 63
 ---- services ----
-  survey-kick.service          activating start
+  survey-kick.service          inactive dead
   survey-queue.service         inactive dead
   survey-snapshot.service      activating start
-  last snapshot: 2026-12-24 02:24:48 push ok (c615d9d0; pc2 pc3)
+  last snapshot: 2026-12-24 02:55:48 push ok (0a247893; pc2 pc3)
 ---- gpu jobs ----
-  44:15       bash -c python -m rq1kit.sgl --ssl_reg 0.05 --ssl_temp 0.5 --ssl_ratio 0.1 --data data/ml1m --train_file train_RQ5N2_30
-  44:15       python -m rq1kit.sgl --ssl_reg 0.05 --ssl_temp 0.5 --ssl_ratio 0.1 --data data/ml1m --train_file train_RQ5N2_30_s3.tsv 
-  10:21       bash -c python -m rq1kit.adt --method rce --alpha 0.05 --data data/ml1m --train_file train_RQ5N2_50_s3.tsv --model ligh
-  10:21       python -m rq1kit.adt --method rce --alpha 0.05 --data data/ml1m --train_file train_RQ5N2_50_s3.tsv --model lightgcn --l
-  05:34       bash -c python -m rq1kit.drrl --loss sl --lr_mult 10 --ssm_temp 0.12 --data data/ml1m --train_file train_RQ5N2_50_s3.ts
-  05:34       python -m rq1kit.drrl --loss sl --lr_mult 10 --ssm_temp 0.12 --data data/ml1m --train_file train_RQ5N2_50_s3.tsv --mode
-  00:52       bash -c python -m rq1kit.adt --method tce --drop_rate 0.05 --num_gradual 30000 --data data/ml1m --train_file train_RQ5N
-  00:52       python -m rq1kit.adt --method tce --drop_rate 0.05 --num_gradual 30000 --data data/ml1m --train_file train_RQ5N2_50_s3.
+  01:15:15    bash -c python -m rq1kit.sgl --ssl_reg 0.05 --ssl_temp 0.5 --ssl_ratio 0.1 --data data/ml1m --train_file train_RQ5N2_30
+  01:15:15    python -m rq1kit.sgl --ssl_reg 0.05 --ssl_temp 0.5 --ssl_ratio 0.1 --data data/ml1m --train_file train_RQ5N2_30_s3.tsv 
+  36:35       bash -c python -m rq1kit.drrl --loss sl --lr_mult 10 --ssm_temp 0.12 --data data/ml1m --train_file train_RQ5N2_50_s3.ts
+  36:35       python -m rq1kit.drrl --loss sl --lr_mult 10 --ssm_temp 0.12 --data data/ml1m --train_file train_RQ5N2_50_s3.tsv --mode
+  20:21       bash -c python -m rq1kit.bod --lr_mult 1 --generator_lr 0.01 --weight_uniformity 0.5 --data data/ml1m --train_file trai
+  20:21       python -m rq1kit.bod --lr_mult 1 --generator_lr 0.01 --weight_uniformity 0.5 --data data/ml1m --train_file train_RQ5N2_
+  02:40       bash -c python -m rq1kit.ddrm --diff_lr 0.0001 --alpha 0.5 --steps 10 --data data/ml1m --train_file train_RQ5N2_50_s3.t
+  02:40       python -m rq1kit.ddrm --diff_lr 0.0001 --alpha 0.5 --steps 10 --data data/ml1m --train_file train_RQ5N2_50_s3.tsv --mod
+  02:40       /home/anurag/miniconda3/envs/rq5env/bin/python -m rq1kit.backbone --data data/ml1m --train_file train_RQ5N2_50_s3.tsv -
 ---- RQ4 (signal x treatment) ----
   tune ml1m: 273/273 done, 0 failed so far
   picks: picks_ml1m.json (91 cells)
@@ -27,8 +28,8 @@ gpu 100 %, 5160 MiB, 24564 MiB, 66
   .done markers: 54  (s2_fmlp_yelp_i20_s2 s2_fmlp_yelp_i20_s3 s2_hsd_sports_and_outdoors_n0_s3 s2_fmlp_beauty_i10_s3 s2_hsd_beauty_i10_s2 s2_steam_sports_and_outdoors_i10_s2 s2_steam_sports_and_outdoors_i10_s3 s2_steam_yelp_i10_s2 s2_hsd_yelp_i20_s2 s2_hsd_sports_and_outdoors_i20_s3 s2_hsd_yelp_i10_s3 s2_hsd_sports_and_outdoors_n0_s2 s2_fmlp_beauty_i10_s2 s2_steam_yelp_i10_s3 s2_hsd_yelp_i10_s2 s2_fmlp_sports_and_outdoors_i10_s3 s2_fmlp_beauty_i20_s3 s2_steam_beauty_n0_s2 s2_fmlp_yelp_i10_s3 s2_fmlp_sports_and_outdoors_i20_s3 s2_steam_yelp_i20_s2 s2_steam_yelp_i20_s3 s2_steam_sports_and_outdoors_i20_s3 s2_fmlp_sports_and_outdoors_n0_s3 s2_steam_sports_and_outdoors_i20_s2 s2_hsd_sports_and_outdoors_i10_s2 s2_steam_beauty_n0_s3 s2_steam_beauty_i20_s2 s2_hsd_yelp_i20_s3 s2_steam_sports_and_outdoors_n0_s3 s2_steam_beauty_i10_s3 s2_hsd_sports_and_outdoors_i10_s3 s2_fmlp_beauty_n0_s3 s2_fmlp_yelp_i10_s2 s2_hsd_beauty_i20_s3 s2_hsd_beauty_n0_s2 s2_steam_yelp_n0_s3 s2_hsd_beauty_i20_s2 s2_steam_beauty_i10_s2 s2_steam_sports_and_outdoors_n0_s2 s2_fmlp_beauty_n0_s2 s2_fmlp_yelp_n0_s2 s2_hsd_yelp_n0_s3 s2_hsd_beauty_n0_s3 s2_hsd_beauty_i10_s3 s2_fmlp_sports_and_outdoors_i10_s2 s2_fmlp_beauty_i20_s2 s2_hsd_sports_and_outdoors_i20_s2 s2_steam_beauty_i20_s3 s2_fmlp_sports_and_outdoors_n0_s2 s2_hsd_yelp_n0_s2 s2_steam_yelp_n0_s2 s2_fmlp_yelp_n0_s3 s2_fmlp_sports_and_outdoors_i20_s2 )
   last lines of ~/rq10_seeds.log:
       STEAM         Yelp                 I20  s3  Recall@10 0.0563  NDCG@10 0.0303
-    2026-12-24 00:55:55 [rq10-stage2] stage 2 complete: 54 runs with results (table: /home/anurag/survey/rq10/results/stage2_summary.tsv)
-    2026-12-24 00:55:55 [rq10-seed2] stage 2 seed 2 finished with exit 0
+    2026-12-24 02:55:56 [rq10-stage2] stage 2 complete: 54 runs with results (table: /home/anurag/survey/rq10/results/stage2_summary.tsv)
+    2026-12-24 02:55:56 [rq10-seed2] stage 2 seed 2 finished with exit 0
   stage 2 (full ranking, Recall@10 / NDCG@10):
     method    dataset              level                seed  recall10  ndcg10  source                            
     FMLP-Rec  Beauty               N0                   2     0.0562    0.0294  logs/run_s2_fmlp_beauty_n0_s2.log 
@@ -141,28 +142,28 @@ gpu 100 %, 5160 MiB, 24564 MiB, 66
     s2_hsd_yelp_i20_s3	0	23	7957
     s2_steam_yelp_i20_s3	0	214	19216
 ---- queue log (~/survey_queue.log) ----
+  2026-12-24 02:55:51   retry pass: failed jobs of configs/rq4/jobs_tune_here.csv, one at a time
   0 jobs to run, 273 already done
-  2026-12-24 00:55:50 6 picks
+  2026-12-24 02:55:51 6 picks
   91 cells picked -> /home/anurag/survey/rq1/configs/rq4/best.json; incomplete: yelp|L1|drop (0/3), yelp|L1|reweight (0/3), yelp|L1|relabel (0/3), yelp|L1|resampl
   91 ml1m picks -> configs/rq4/picks_ml1m.json
-  2026-12-24 00:55:51 7 finals [ml1m] seeds [all]
+  2026-12-24 02:55:51 7 finals [ml1m] seeds [all]
   831 of 837 jobs kept (datasets ml1m)
   0 jobs to run, 831 already done
   kept the logs of 0 failed jobs in logs/rq4_final/failed
-  2026-12-24 00:55:51   retry pass: failed jobs of configs/rq4/jobs_final_ml1m.csv, one at a time
+  2026-12-24 02:55:51   retry pass: failed jobs of configs/rq4/jobs_final_ml1m.csv, one at a time
   0 jobs to run, 831 already done
-  2026-12-24 00:55:51 RQ4 done [ml1m] seeds [all]
-  2026-12-24 00:55:51 [pc2-queue] RQ4 ML-1M finished
-  2026-12-24 00:55:51 [pc2-queue] RQ10 noise seed 2 (log ~/rq10_seeds.log, peer aura1@10.100.97.71)
-  2026-12-24 00:55:55 [pc2-queue] PC2 queue complete: RQ4 ML-1M and RQ10 seed 2 finished
-  2026-12-24 02:55:44 [pc2-queue] start, code 6a15530f
+  2026-12-24 02:55:51 RQ4 done [ml1m] seeds [all]
+  2026-12-24 02:55:51 [pc2-queue] RQ4 ML-1M finished
+  2026-12-24 02:55:51 [pc2-queue] RQ10 noise seed 2 (log ~/rq10_seeds.log, peer aura1@10.100.97.71)
+  2026-12-24 02:55:56 [pc2-queue] PC2 queue complete: RQ4 ML-1M and RQ10 seed 2 finished
 ---- recent service log lines ----
-2026-12-24T01:53:48+05:30 home systemd[2004]: survey-snapshot.service: Consumed 1.128s CPU time.
-2026-12-24T02:24:43+05:30 home systemd[2004]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
-2026-12-24T02:24:48+05:30 home systemd[2004]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
-2026-12-24T02:24:48+05:30 home systemd[2004]: survey-snapshot.service: Consumed 1.206s CPU time.
 2026-12-24T02:55:43+05:30 home systemd[2004]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 2026-12-24T02:55:44+05:30 home systemd[2004]: Starting survey-kick.service - Start survey-queue if it is not running...
 2026-12-24T02:55:44+05:30 home systemd[2004]: Started survey-queue.service - Survey unattended queue (pc2).
 2026-12-24T02:55:44+05:30 home systemd[2004]: Finished survey-kick.service - Start survey-queue if it is not running.
+2026-12-24T02:55:48+05:30 home systemd[2004]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
+2026-12-24T02:55:48+05:30 home systemd[2004]: survey-snapshot.service: Consumed 1.244s CPU time.
+2026-12-24T02:55:56+05:30 home systemd[2004]: survey-queue.service: Consumed 21.289s CPU time.
+2026-12-24T03:26:43+05:30 home systemd[2004]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 ```
