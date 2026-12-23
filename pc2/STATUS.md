@@ -1,21 +1,15 @@
 # pc2 status
 
 ```
-pc2 (anurag@home)  2026-12-24 03:57:44 IST  up since 2026-12-21 20:00:04
-code 6a15530f 16 Nov 20:44  linger yes  disk free 809G  ram used 7/62 GB swap 0 GB 
-gpu 100 %, 5793 MiB, 24564 MiB, 66
+pc2 (anurag@home)  2026-12-24 04:28:44 IST  up since 2026-12-21 20:00:04
+code 6a15530f 16 Nov 20:44  linger yes  disk free 809G  ram used 4/62 GB swap 0 GB 
+gpu 0 %, 468 MiB, 24564 MiB, 44
 ---- services ----
   survey-kick.service          inactive dead
   survey-queue.service         inactive dead
   survey-snapshot.service      activating start
-  last snapshot: 2026-12-24 03:26:49 push ok (3d7cd03c; pc2 pc3)
+  last snapshot: 2026-12-24 03:57:48 push ok (454d62d3; pc2 pc3)
 ---- gpu jobs ----
-  33:40       bash -c python -m rq1kit.ddrm --diff_lr 0.0001 --alpha 0.5 --steps 10 --data data/ml1m --train_file train_RQ5N2_50_s3.t
-  33:40       python -m rq1kit.ddrm --diff_lr 0.0001 --alpha 0.5 --steps 10 --data data/ml1m --train_file train_RQ5N2_50_s3.tsv --mod
-  11:27       bash -c python -m rq1kit.rgcf --lr_mult 0.1 --prune_threshold 0.02 --MIM_weight 1e-06 --data data/ml1m --train_file tra
-  11:27       python -m rq1kit.rgcf --lr_mult 0.1 --prune_threshold 0.02 --MIM_weight 1e-06 --data data/ml1m --train_file train_RQ5N2
-  10:06       bash -c python -m rq1kit.sgl --ssl_reg 0.05 --ssl_temp 0.5 --ssl_ratio 0.1 --data data/ml1m --train_file train_RQ5N2_50
-  10:06       python -m rq1kit.sgl --ssl_reg 0.05 --ssl_temp 0.5 --ssl_ratio 0.1 --data data/ml1m --train_file train_RQ5N2_50_s3.tsv 
 ---- RQ4 (signal x treatment) ----
   tune ml1m: 273/273 done, 0 failed so far
   picks: picks_ml1m.json (91 cells)
@@ -155,12 +149,12 @@ gpu 100 %, 5793 MiB, 24564 MiB, 66
   2026-12-24 02:55:51 [pc2-queue] RQ10 noise seed 2 (log ~/rq10_seeds.log, peer aura1@10.100.97.71)
   2026-12-24 02:55:56 [pc2-queue] PC2 queue complete: RQ4 ML-1M and RQ10 seed 2 finished
 ---- recent service log lines ----
-2026-12-24T02:55:44+05:30 home systemd[2004]: Finished survey-kick.service - Start survey-queue if it is not running.
-2026-12-24T02:55:48+05:30 home systemd[2004]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
-2026-12-24T02:55:48+05:30 home systemd[2004]: survey-snapshot.service: Consumed 1.244s CPU time.
 2026-12-24T02:55:56+05:30 home systemd[2004]: survey-queue.service: Consumed 21.289s CPU time.
 2026-12-24T03:26:43+05:30 home systemd[2004]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 2026-12-24T03:26:49+05:30 home systemd[2004]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
 2026-12-24T03:26:49+05:30 home systemd[2004]: survey-snapshot.service: Consumed 1.168s CPU time.
 2026-12-24T03:57:43+05:30 home systemd[2004]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
+2026-12-24T03:57:48+05:30 home systemd[2004]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
+2026-12-24T03:57:48+05:30 home systemd[2004]: survey-snapshot.service: Consumed 1.051s CPU time.
+2026-12-24T04:28:43+05:30 home systemd[2004]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 ```
