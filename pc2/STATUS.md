@@ -1,15 +1,16 @@
 # pc2 status
 
 ```
-pc2 (anurag@home)  2026-12-24 22:33:44 IST  up since 2026-12-21 20:00:04
+pc2 (anurag@home)  2026-12-24 23:04:44 IST  up since 2026-12-21 20:00:04
 code 6a15530f 16 Nov 20:44  linger yes  disk free 809G  ram used 4/62 GB swap 0 GB 
 gpu 0 %, 356 MiB, 24564 MiB, 42
 ---- services ----
   survey-kick.service          inactive dead
-  survey-queue.service         inactive dead
+  survey-queue.service         active running
   survey-snapshot.service      activating start
-  last snapshot: 2026-12-24 22:02:48 push ok (54484cf9; pc2 pc3)
+  last snapshot: 2026-12-24 22:33:48 push ok (719d67f6; pc2 pc3)
 ---- gpu jobs ----
+  00:00       python -m rq1kit.rq4 --make_ref --data data/ml1m --train_file train.tsv --lr 0.001 --reg 1e-05 --run_dir runs/rq4_prep/
 ---- RQ4 (signal x treatment) ----
   tune ml1m: 273/273 done, 0 failed so far
   picks: picks_ml1m.json (91 cells)
@@ -133,12 +134,6 @@ gpu 0 %, 356 MiB, 24564 MiB, 42
     s2_hsd_yelp_i20_s3	0	23	7957
     s2_steam_yelp_i20_s3	0	214	19216
 ---- queue log (~/survey_queue.log) ----
-  2026-12-24 21:04:50   retry pass: failed jobs of configs/rq4/jobs_tune_here.csv, one at a time
-  0 jobs to run, 273 already done
-  2026-12-24 21:04:50 6 picks
-  91 cells picked -> /home/anurag/survey/rq1/configs/rq4/best.json; incomplete: yelp|L1|drop (0/3), yelp|L1|reweight (0/3), yelp|L1|relabel (0/3), yelp|L1|resampl
-  91 ml1m picks -> configs/rq4/picks_ml1m.json
-  2026-12-24 21:04:51 7 finals [ml1m] seeds [all]
   831 of 837 jobs kept (datasets ml1m)
   0 jobs to run, 831 already done
   kept the logs of 0 failed jobs in logs/rq4_final/failed
@@ -148,13 +143,19 @@ gpu 0 %, 356 MiB, 24564 MiB, 42
   2026-12-24 21:04:51 [pc2-queue] RQ4 ML-1M finished
   2026-12-24 21:04:51 [pc2-queue] RQ10 noise seed 2 (log ~/rq10_seeds.log, peer aura1@10.100.97.71)
   2026-12-24 21:04:55 [pc2-queue] PC2 queue complete: RQ4 ML-1M and RQ10 seed 2 finished
+  2026-12-24 23:04:43 [pc2-queue] start, code 6a15530f
+  2026-12-24 23:04:44 RQ4 start: datasets [ml1m], tune 1, final seeds [all], picks from this PC
+  2026-12-24 23:04:44 1 clean base and MF-BPR on it
+  2026-12-24 23:04:44 2 noise files
+  2026-12-24 23:04:44 3 LLM item profiles for R4
+  2026-12-24 23:04:44 4 reference models and Llama scores (ML-1M)
 ---- recent service log lines ----
-2026-12-24T21:04:55+05:30 home systemd[2004]: survey-queue.service: Consumed 20.885s CPU time.
-2026-12-24T21:31:43+05:30 home systemd[2004]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
-2026-12-24T21:31:48+05:30 home systemd[2004]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
-2026-12-24T21:31:48+05:30 home systemd[2004]: survey-snapshot.service: Consumed 1.037s CPU time.
-2026-12-24T22:02:43+05:30 home systemd[2004]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
-2026-12-24T22:02:48+05:30 home systemd[2004]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
 2026-12-24T22:02:48+05:30 home systemd[2004]: survey-snapshot.service: Consumed 1.091s CPU time.
 2026-12-24T22:33:43+05:30 home systemd[2004]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
+2026-12-24T22:33:48+05:30 home systemd[2004]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
+2026-12-24T22:33:48+05:30 home systemd[2004]: survey-snapshot.service: Consumed 1.036s CPU time.
+2026-12-24T23:04:43+05:30 home systemd[2004]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
+2026-12-24T23:04:43+05:30 home systemd[2004]: Starting survey-kick.service - Start survey-queue if it is not running...
+2026-12-24T23:04:43+05:30 home systemd[2004]: Started survey-queue.service - Survey unattended queue (pc2).
+2026-12-24T23:04:43+05:30 home systemd[2004]: Finished survey-kick.service - Start survey-queue if it is not running.
 ```
