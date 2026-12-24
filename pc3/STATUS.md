@@ -1,14 +1,14 @@
 # pc3 status
 
 ```
-pc3 (aura1@aura-node1)  2026-12-24 21:11:47 UTC  up since 2026-12-21 14:30:04
+pc3 (aura1@aura-node1)  2026-12-24 21:42:47 UTC  up since 2026-12-21 14:30:04
 code 6a15530f 16 Nov 20:44  linger yes  disk free 544G  ram used 2/62 GB swap 0 GB 
 gpu NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.
 ---- services ----
   survey-kick.service          inactive dead
   survey-queue.service         inactive dead
   survey-snapshot.service      activating start
-  last snapshot: 2026-12-24 20:40:47 staged /home/aura1/survey-status/pc3 for relay (this PC has no GitHub login; a relaying PC pushes it)
+  last snapshot: 2026-12-24 21:11:47 staged /home/aura1/survey-status/pc3 for relay (this PC has no GitHub login; a relaying PC pushes it)
 ---- gpu jobs ----
 ---- RQ4 (signal x treatment) ----
   tune yelp: 249/249 done, 0 failed so far
@@ -146,26 +146,26 @@ gpu NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver
 ---- queue log (~/survey_queue.log) ----
   0 jobs to run, 249 already done
   kept the logs of 0 failed jobs in logs/rq4_tune/failed
-  2026-12-24 19:35:57   retry pass: failed jobs of configs/rq4/jobs_tune_here.csv, one at a time
+  2026-12-24 21:36:57   retry pass: failed jobs of configs/rq4/jobs_tune_here.csv, one at a time
   0 jobs to run, 249 already done
-  2026-12-24 19:35:57 6 picks
+  2026-12-24 21:36:57 6 picks
   83 cells picked -> /home/aura1/survey/rq1/configs/rq4/best.json; incomplete: ml1m|L1|drop (0/3), ml1m|L1|reweight (0/3), ml1m|L1|relabel (0/3), ml1m|L1|resample
   83 yelp picks -> configs/rq4/picks_yelp.json
-  2026-12-24 19:35:57 7 finals [yelp] seeds [2]
+  2026-12-24 21:36:57 7 finals [yelp] seeds [2]
   169 of 350 jobs kept (datasets yelp, seeds 2)
   0 jobs to run, 338 already done
   kept the logs of 0 failed jobs in logs/rq4_final/failed
-  2026-12-24 19:35:58   retry pass: failed jobs of configs/rq4/jobs_final_yelp_s2.csv, one at a time
+  2026-12-24 21:36:58   retry pass: failed jobs of configs/rq4/jobs_final_yelp_s2.csv, one at a time
   0 jobs to run, 338 already done
-  2026-12-24 19:35:58 RQ4 done [yelp] seeds [2]
-  2026-12-24 19:35:58 [pc3-queue] PC3 queue complete: nothing left to run
+  2026-12-24 21:36:58 RQ4 done [yelp] seeds [2]
+  2026-12-24 21:36:58 [pc3-queue] PC3 queue complete: nothing left to run
 ---- recent service log lines ----
-2026-12-24T19:35:58+00:00 aura-node1 systemd[1877]: survey-queue.service: Consumed 24.659s CPU time.
-2026-12-24T19:38:47+00:00 aura-node1 systemd[1877]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
-2026-12-24T19:38:47+00:00 aura-node1 systemd[1877]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
-2026-12-24T20:09:47+00:00 aura-node1 systemd[1877]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
-2026-12-24T20:09:47+00:00 aura-node1 systemd[1877]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
-2026-12-24T20:40:47+00:00 aura-node1 systemd[1877]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 2026-12-24T20:40:47+00:00 aura-node1 systemd[1877]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
 2026-12-24T21:11:47+00:00 aura-node1 systemd[1877]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
+2026-12-24T21:11:47+00:00 aura-node1 systemd[1877]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
+2026-12-24T21:36:47+00:00 aura-node1 systemd[1877]: Starting survey-kick.service - Start survey-queue if it is not running...
+2026-12-24T21:36:47+00:00 aura-node1 systemd[1877]: Started survey-queue.service - Survey unattended queue (pc3).
+2026-12-24T21:36:47+00:00 aura-node1 systemd[1877]: Finished survey-kick.service - Start survey-queue if it is not running.
+2026-12-24T21:36:58+00:00 aura-node1 systemd[1877]: survey-queue.service: Consumed 24.720s CPU time.
+2026-12-24T21:42:47+00:00 aura-node1 systemd[1877]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 ```
