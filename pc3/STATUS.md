@@ -1,14 +1,14 @@
 # pc3 status
 
 ```
-pc3 (aura1@aura-node1)  2026-12-25 10:37:47 UTC  up since 2026-12-21 14:30:04
+pc3 (aura1@aura-node1)  2026-12-25 11:08:47 UTC  up since 2026-12-21 14:30:04
 code 6a15530f 16 Nov 20:44  linger yes  disk free 544G  ram used 2/62 GB swap 0 GB 
 gpu NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.
 ---- services ----
   survey-kick.service          inactive dead
   survey-queue.service         inactive dead
   survey-snapshot.service      activating start
-  last snapshot: 2026-12-25 10:06:47 staged /home/aura1/survey-status/pc3 for relay (this PC has no GitHub login; a relaying PC pushes it)
+  last snapshot: 2026-12-25 10:37:47 staged /home/aura1/survey-status/pc3 for relay (this PC has no GitHub login; a relaying PC pushes it)
 ---- gpu jobs ----
 ---- RQ4 (signal x treatment) ----
   tune yelp: 249/249 done, 0 failed so far
@@ -160,12 +160,12 @@ gpu NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver
   2026-12-25 09:42:58 RQ4 done [yelp] seeds [2]
   2026-12-25 09:42:58 [pc3-queue] PC3 queue complete: nothing left to run
 ---- recent service log lines ----
-2026-12-25T09:35:47+00:00 aura-node1 systemd[1877]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
-2026-12-25T09:42:47+00:00 aura-node1 systemd[1877]: Starting survey-kick.service - Start survey-queue if it is not running...
 2026-12-25T09:42:47+00:00 aura-node1 systemd[1877]: Started survey-queue.service - Survey unattended queue (pc3).
 2026-12-25T09:42:47+00:00 aura-node1 systemd[1877]: Finished survey-kick.service - Start survey-queue if it is not running.
 2026-12-25T09:42:58+00:00 aura-node1 systemd[1877]: survey-queue.service: Consumed 24.736s CPU time.
 2026-12-25T10:06:47+00:00 aura-node1 systemd[1877]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 2026-12-25T10:06:47+00:00 aura-node1 systemd[1877]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
 2026-12-25T10:37:47+00:00 aura-node1 systemd[1877]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
+2026-12-25T10:37:47+00:00 aura-node1 systemd[1877]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
+2026-12-25T11:08:47+00:00 aura-node1 systemd[1877]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 ```
