@@ -29,6 +29,11 @@ DATASETS = os.environ.get("RQ5_DATASETS", "yelp,gowalla").split(",")
 LEVELS = [int(x) for x in os.environ.get("RQ5_LEVELS", "10,30,50").split(",")]
 SEEDS = [1, 2, 3]
 SKIP_METHODS = {"llard"}
+# Noise type of the curve: N2 (popularity, the default, as run so far) or N1 (random). Names stay as before for N2; N1 gets
+# its own files, run dirs, result dir (results/RQ5N1) and job ids, so nothing collides with the N2 runs.
+NOISE = os.environ.get("RQ5_NOISE", "N2")
+ODIR = "RQ5" if NOISE == "N2" else f"RQ5{NOISE}"
+JPFX = ODIR.lower()
 
 
 def kit_path(*p):
@@ -36,7 +41,7 @@ def kit_path(*p):
 
 
 def train_file(pct, seed):
-    return f"train_RQ5N2_{pct}_s{seed}.tsv"
+    return f"train_RQ5{NOISE}_{pct}_s{seed}.tsv"
 
 
 def cmd_noise():
@@ -47,11 +52,11 @@ def cmd_noise():
                 path = kit_path("data", ds, train_file(pct, s))
                 if os.path.isfile(path):
                     continue
-                out, added = inject(kit_path("data", ds), "N2", pct / 100.0, s, None)
+                out, added = inject(kit_path("data", ds), NOISE, pct / 100.0, s, None)
                 tmp = path + ".tmp"
                 out[["user", "item", "noisy", "ts"]].to_csv(tmp, sep="\t", index=False)
                 os.replace(tmp, path)
-                print(f"{ds} N2 {pct}% s{s}: {len(added)} injected = {len(added) / len(out):.4f} of {len(out)} rows")
+                print(f"{ds} {NOISE} {pct}% s{s}: {len(added)} injected = {len(added) / len(out):.4f} of {len(out)} rows")
 
 
 def jobs():
@@ -80,15 +85,15 @@ def jobs():
                 tf = train_file(pct, s)
                 for kind, stem, module, args, loss, display in runs:
                     bb = best_plain[f"{ds}|lightgcn|{loss}"]
-                    name = f"{stem}_RQ5N2_{pct}_s{s}"
-                    rd, res = f"runs/rq5/{ds}/{name}", f"results/RQ5/{ds}/{name}.json"
+                    name = f"{stem}_RQ5{NOISE}_{pct}_s{s}"
+                    rd, res = f"runs/{JPFX}/{ds}/{name}", f"results/{ODIR}/{ds}/{name}.json"
                     extra = f" {proto['final_extra_args']}" if proto.get("final_extra_args") else ""
                     train = (f"python -m {module} {args} --data data/{ds} --train_file {tf}"
                              f" --model lightgcn --lr {bb['lr']} --reg {bb['reg']} "
                              f"--seed {s} --run_dir {rd}{extra}")
                     ev = (f"python -m rq1kit.evaluate --data data/{ds} --train_file {tf} --topk {rd}/topk_test.npy --out {res} "
-                          f"--tag part=RQ5 dataset={ds} method={display} backbone=LightGCN cond=RQ5N2_{pct} seed={s} train_file={tf}")
-                    rows.append(dict(job_id=f"rq5_{ds}_{name}", cwd=".", cmd=f'bash -c "{train} && {ev}"', slots=slots))
+                          f"--tag part=RQ5 dataset={ds} method={display} backbone=LightGCN cond=RQ5{NOISE}_{pct} seed={s} train_file={tf}")
+                    rows.append(dict(job_id=f"{JPFX}_{ds}_{name}", cwd=".", cmd=f'bash -c "{train} && {ev}"', slots=slots))
     w = csv.DictWriter(sys.stdout, fieldnames=["job_id", "cwd", "cmd", "slots"])
     w.writeheader()
     w.writerows(rows)
