@@ -1,18 +1,20 @@
 # pc2 status
 
 ```
-pc2 (anurag@home)  2026-12-29 04:44:09 IST  up since 2026-12-27 20:32:30
-code 6a15530f 16 Nov 20:44  linger yes  disk free 805G  ram used 5/62 GB swap 0 GB 
-gpu 100 %, 6245 MiB, 24564 MiB, 66
+pc2 (anurag@home)  2026-12-29 05:15:09 IST  up since 2026-12-27 20:32:30
+code 6a15530f 16 Nov 20:44  linger yes  disk free 804G  ram used 6/62 GB swap 0 GB 
+gpu 45 %, 6866 MiB, 24564 MiB, 47
 ---- services ----
   survey-kick.service          inactive dead
   survey-queue.service         inactive dead
   survey-snapshot.service      activating start
-  last snapshot: 2026-12-29 04:13:14 push ok (a9e61f76; pc2)
+  last snapshot: 2026-12-29 04:44:14 push ok (cc6ee385; pc2)
 ALERT: could not fetch another PC's status over SSH (see ~/survey_snapshot.log)
 ---- gpu jobs ----
-  01:15:00    bash -c python -m rq1kit.sgl --ssl_reg 0.1 --ssl_temp 0.2 --ssl_ratio 0.2 --data data/amazon_book --train_file train_RQ
-  01:15:00    python -m rq1kit.sgl --ssl_reg 0.1 --ssl_temp 0.2 --ssl_ratio 0.2 --data data/amazon_book --train_file train_RQ5N2_50_s
+  13:16       bash -c python -m rq1kit.backbone --loss bpr --data data/amazon_book --train_file train_N2_20_s1.tsv --model mf --lr 0.
+  13:16       python -m rq1kit.backbone --loss bpr --data data/amazon_book --train_file train_N2_20_s1.tsv --model mf --lr 0.001 --re
+  05:19       bash -c python -m rq1kit.dcf --drop_rate 0.2 --num_gradual 30000 --time_step 3 --schedule_epochs 100 --relabel_ratio 0.
+  05:19       python -m rq1kit.dcf --drop_rate 0.2 --num_gradual 30000 --time_step 3 --schedule_epochs 100 --relabel_ratio 0.27 --co_
 ---- RQ4 (signal x treatment) ----
   tune ml1m: 273/273 done, 0 failed so far
   picks: picks_ml1m.json (91 cells)
@@ -152,12 +154,12 @@ ALERT: could not fetch another PC's status over SSH (see ~/survey_snapshot.log)
   2026-12-29 03:18:15 [pc2-queue] RQ10 noise seed 2 (log ~/rq10_seeds.log, peer aura1@10.100.97.71)
   2026-12-29 03:18:20 [pc2-queue] PC2 queue complete: RQ4 ML-1M and RQ10 seed 2 finished
 ---- recent service log lines ----
-2026-12-29T03:18:08+05:30 home systemd[1990]: Started survey-queue.service - Survey unattended queue (pc2).
-2026-12-29T03:18:08+05:30 home systemd[1990]: Finished survey-kick.service - Start survey-queue if it is not running.
 2026-12-29T03:18:20+05:30 home systemd[1990]: survey-queue.service: Consumed 21.068s CPU time.
 2026-12-29T03:42:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 2026-12-29T03:42:15+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
 2026-12-29T04:13:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 2026-12-29T04:13:14+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
 2026-12-29T04:44:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
+2026-12-29T04:44:14+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
+2026-12-29T05:15:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 ```
