@@ -1,18 +1,20 @@
 # pc2 status
 
 ```
-pc2 (anurag@home)  2026-12-29 08:21:09 IST  up since 2026-12-27 20:32:30
+pc2 (anurag@home)  2026-12-29 08:52:09 IST  up since 2026-12-27 20:32:30
 code 6a15530f 16 Nov 20:44  linger yes  disk free 802G  ram used 6/62 GB swap 0 GB 
-gpu 33 %, 3839 MiB, 24564 MiB, 56
+gpu 56 %, 7446 MiB, 24564 MiB, 57
 ---- services ----
   survey-kick.service          inactive dead
   survey-queue.service         inactive dead
   survey-snapshot.service      activating start
-  last snapshot: 2026-12-29 07:50:15 push ok (f6971d1b; pc2)
+  last snapshot: 2026-12-29 08:21:14 push ok (4b42eef6; pc2)
 ALERT: could not fetch another PC's status over SSH (see ~/survey_snapshot.log)
 ---- gpu jobs ----
-  29:52       bash -c python -m rq1kit.pld --begin_adv 5 --item_num 5 --temp 0.2 --data data/amazon_book --train_file train_N2_20_s2.
-  29:52       python -m rq1kit.pld --begin_adv 5 --item_num 5 --temp 0.2 --data data/amazon_book --train_file train_N2_20_s2.tsv --mo
+  23:56       bash -c python -m rq1kit.drrl --loss sl --lr_mult 10 --ssm_temp 0.08 --data data/amazon_book --train_file train_N2_20_s
+  23:56       python -m rq1kit.drrl --loss sl --lr_mult 10 --ssm_temp 0.08 --data data/amazon_book --train_file train_N2_20_s2.tsv --
+  21:24       bash -c python -m rq1kit.adt --method tce --drop_rate 0.05 --num_gradual 30000 --data data/amazon_book --train_file tra
+  21:24       python -m rq1kit.adt --method tce --drop_rate 0.05 --num_gradual 30000 --data data/amazon_book --train_file train_N2_20
 ---- RQ4 (signal x treatment) ----
   tune ml1m: 273/273 done, 0 failed so far
   picks: picks_ml1m.json (91 cells)
@@ -152,12 +154,12 @@ ALERT: could not fetch another PC's status over SSH (see ~/survey_snapshot.log)
   2026-12-29 07:19:17 [pc2-queue] RQ10 noise seed 2 (log ~/rq10_seeds.log, peer aura1@10.100.97.71)
   2026-12-29 07:19:22 [pc2-queue] PC2 queue complete: RQ4 ML-1M and RQ10 seed 2 finished
 ---- recent service log lines ----
-2026-12-29T07:19:09+05:30 home systemd[1990]: Starting survey-kick.service - Start survey-queue if it is not running...
-2026-12-29T07:19:09+05:30 home systemd[1990]: Started survey-queue.service - Survey unattended queue (pc2).
 2026-12-29T07:19:09+05:30 home systemd[1990]: Finished survey-kick.service - Start survey-queue if it is not running.
 2026-12-29T07:19:15+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
 2026-12-29T07:19:22+05:30 home systemd[1990]: survey-queue.service: Consumed 22.341s CPU time.
 2026-12-29T07:50:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 2026-12-29T07:50:15+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
 2026-12-29T08:21:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
+2026-12-29T08:21:14+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
+2026-12-29T08:52:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 ```
