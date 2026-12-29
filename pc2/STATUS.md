@@ -1,20 +1,20 @@
 # pc2 status
 
 ```
-pc2 (anurag@home)  2026-12-29 06:48:09 IST  up since 2026-12-27 20:32:30
+pc2 (anurag@home)  2026-12-29 07:19:09 IST  up since 2026-12-27 20:32:30
 code 6a15530f 16 Nov 20:44  linger yes  disk free 803G  ram used 6/62 GB swap 0 GB 
-gpu 100 %, 7100 MiB, 24564 MiB, 62
+gpu 81 %, 6654 MiB, 24564 MiB, 51
 ---- services ----
-  survey-kick.service          inactive dead
+  survey-kick.service          activating start
   survey-queue.service         inactive dead
   survey-snapshot.service      activating start
-  last snapshot: 2026-12-29 06:17:14 push ok (ca5edcb0; pc2)
+  last snapshot: 2026-12-29 06:48:14 push ok (ded657d6; pc2)
 ALERT: could not fetch another PC's status over SSH (see ~/survey_snapshot.log)
 ---- gpu jobs ----
-  45:09       bash -c python -m rq1kit.drrl --loss sl --lr_mult 10 --ssm_temp 0.08 --data data/amazon_book --train_file train_N2_20_s
-  45:09       python -m rq1kit.drrl --loss sl --lr_mult 10 --ssm_temp 0.08 --data data/amazon_book --train_file train_N2_20_s1.tsv --
-  16:35       bash -c python -m rq1kit.adt --method tce --drop_rate 0.05 --num_gradual 30000 --data data/amazon_book --train_file tra
-  16:35       python -m rq1kit.adt --method tce --drop_rate 0.05 --num_gradual 30000 --data data/amazon_book --train_file train_N2_20
+  47:35       bash -c python -m rq1kit.adt --method tce --drop_rate 0.05 --num_gradual 30000 --data data/amazon_book --train_file tra
+  47:35       python -m rq1kit.adt --method tce --drop_rate 0.05 --num_gradual 30000 --data data/amazon_book --train_file train_N2_20
+  17:32       bash -c python -m rq1kit.backbone --loss bpr --data data/amazon_book --train_file train_N2_20_s2.tsv --model mf --lr 0.
+  17:32       python -m rq1kit.backbone --loss bpr --data data/amazon_book --train_file train_N2_20_s2.tsv --model mf --lr 0.001 --re
 ---- RQ4 (signal x treatment) ----
   tune ml1m: 273/273 done, 0 failed so far
   picks: picks_ml1m.json (91 cells)
@@ -138,7 +138,6 @@ ALERT: could not fetch another PC's status over SSH (see ~/survey_snapshot.log)
     s2_hsd_yelp_i20_s3	0	23	7957
     s2_steam_yelp_i20_s3	0	214	19216
 ---- queue log (~/survey_queue.log) ----
-  2026-12-29 05:19:16   retry pass: failed jobs of configs/rq4/jobs_tune_here.csv, one at a time
   0 jobs to run, 273 already done
   2026-12-29 05:19:16 6 picks
   91 cells picked -> /home/anurag/survey/rq1/configs/rq4/best.json; incomplete: yelp|L1|drop (0/3), yelp|L1|reweight (0/3), yelp|L1|relabel (0/3), yelp|L1|resampl
@@ -153,13 +152,14 @@ ALERT: could not fetch another PC's status over SSH (see ~/survey_snapshot.log)
   2026-12-29 05:19:16 [pc2-queue] RQ4 ML-1M finished
   2026-12-29 05:19:16 [pc2-queue] RQ10 noise seed 2 (log ~/rq10_seeds.log, peer aura1@10.100.97.71)
   2026-12-29 05:19:21 [pc2-queue] PC2 queue complete: RQ4 ML-1M and RQ10 seed 2 finished
+  2026-12-29 07:19:09 [pc2-queue] start, code 6a15530f
 ---- recent service log lines ----
-2026-12-29T05:19:08+05:30 home systemd[1990]: Started survey-queue.service - Survey unattended queue (pc2).
-2026-12-29T05:19:08+05:30 home systemd[1990]: Finished survey-kick.service - Start survey-queue if it is not running.
-2026-12-29T05:19:21+05:30 home systemd[1990]: survey-queue.service: Consumed 22.343s CPU time.
-2026-12-29T05:46:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
-2026-12-29T05:46:15+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
 2026-12-29T06:17:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 2026-12-29T06:17:14+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
 2026-12-29T06:48:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
+2026-12-29T06:48:14+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
+2026-12-29T07:19:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
+2026-12-29T07:19:09+05:30 home systemd[1990]: Starting survey-kick.service - Start survey-queue if it is not running...
+2026-12-29T07:19:09+05:30 home systemd[1990]: Started survey-queue.service - Survey unattended queue (pc2).
+2026-12-29T07:19:09+05:30 home systemd[1990]: Finished survey-kick.service - Start survey-queue if it is not running.
 ```
