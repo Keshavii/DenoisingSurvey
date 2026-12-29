@@ -1,20 +1,20 @@
 # pc2 status
 
 ```
-pc2 (anurag@home)  2026-12-29 06:17:09 IST  up since 2026-12-27 20:32:30
+pc2 (anurag@home)  2026-12-29 06:48:09 IST  up since 2026-12-27 20:32:30
 code 6a15530f 16 Nov 20:44  linger yes  disk free 803G  ram used 6/62 GB swap 0 GB 
-gpu 99 %, 7100 MiB, 24564 MiB, 65
+gpu 100 %, 7100 MiB, 24564 MiB, 62
 ---- services ----
   survey-kick.service          inactive dead
   survey-queue.service         inactive dead
   survey-snapshot.service      activating start
-  last snapshot: 2026-12-29 05:46:15 push ok (ccc1c883; pc2)
+  last snapshot: 2026-12-29 06:17:14 push ok (ca5edcb0; pc2)
 ALERT: could not fetch another PC's status over SSH (see ~/survey_snapshot.log)
 ---- gpu jobs ----
-  34:42       bash -c python -m rq1kit.pld --begin_adv 5 --item_num 5 --temp 0.2 --data data/amazon_book --train_file train_N2_20_s1.
-  34:42       python -m rq1kit.pld --begin_adv 5 --item_num 5 --temp 0.2 --data data/amazon_book --train_file train_N2_20_s1.tsv --mo
-  14:09       bash -c python -m rq1kit.drrl --loss sl --lr_mult 10 --ssm_temp 0.08 --data data/amazon_book --train_file train_N2_20_s
-  14:09       python -m rq1kit.drrl --loss sl --lr_mult 10 --ssm_temp 0.08 --data data/amazon_book --train_file train_N2_20_s1.tsv --
+  45:09       bash -c python -m rq1kit.drrl --loss sl --lr_mult 10 --ssm_temp 0.08 --data data/amazon_book --train_file train_N2_20_s
+  45:09       python -m rq1kit.drrl --loss sl --lr_mult 10 --ssm_temp 0.08 --data data/amazon_book --train_file train_N2_20_s1.tsv --
+  16:35       bash -c python -m rq1kit.adt --method tce --drop_rate 0.05 --num_gradual 30000 --data data/amazon_book --train_file tra
+  16:35       python -m rq1kit.adt --method tce --drop_rate 0.05 --num_gradual 30000 --data data/amazon_book --train_file train_N2_20
 ---- RQ4 (signal x treatment) ----
   tune ml1m: 273/273 done, 0 failed so far
   picks: picks_ml1m.json (91 cells)
@@ -154,12 +154,12 @@ ALERT: could not fetch another PC's status over SSH (see ~/survey_snapshot.log)
   2026-12-29 05:19:16 [pc2-queue] RQ10 noise seed 2 (log ~/rq10_seeds.log, peer aura1@10.100.97.71)
   2026-12-29 05:19:21 [pc2-queue] PC2 queue complete: RQ4 ML-1M and RQ10 seed 2 finished
 ---- recent service log lines ----
-2026-12-29T05:15:14+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
-2026-12-29T05:19:08+05:30 home systemd[1990]: Starting survey-kick.service - Start survey-queue if it is not running...
 2026-12-29T05:19:08+05:30 home systemd[1990]: Started survey-queue.service - Survey unattended queue (pc2).
 2026-12-29T05:19:08+05:30 home systemd[1990]: Finished survey-kick.service - Start survey-queue if it is not running.
 2026-12-29T05:19:21+05:30 home systemd[1990]: survey-queue.service: Consumed 22.343s CPU time.
 2026-12-29T05:46:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 2026-12-29T05:46:15+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
 2026-12-29T06:17:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
+2026-12-29T06:17:14+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
+2026-12-29T06:48:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 ```
