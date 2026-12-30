@@ -1,14 +1,14 @@
 # pc2 status
 
 ```
-pc2 (anurag@home)  2026-12-31 03:43:09 IST  up since 2026-12-27 20:32:30
+pc2 (anurag@home)  2026-12-31 04:14:09 IST  up since 2026-12-27 20:32:30
 code 6a15530f 16 Nov 20:44  linger yes  disk free 800G  ram used 3/62 GB swap 0 GB 
 gpu 0 %, 501 MiB, 24564 MiB, 41
 ---- services ----
   survey-kick.service          inactive dead
   survey-queue.service         inactive dead
   survey-snapshot.service      activating start
-  last snapshot: 2026-12-31 03:12:14 push ok (a41691a2; pc2)
+  last snapshot: 2026-12-31 03:43:14 push ok (e35cb0a7; pc2)
 ALERT: could not fetch another PC's status over SSH (see ~/survey_snapshot.log)
 ---- gpu jobs ----
 ---- RQ4 (signal x treatment) ----
@@ -150,12 +150,12 @@ ALERT: could not fetch another PC's status over SSH (see ~/survey_snapshot.log)
   2026-12-31 03:40:16 [pc2-queue] RQ10 noise seed 2 (log ~/rq10_seeds.log, peer aura1@10.100.97.71)
   2026-12-31 03:40:20 [pc2-queue] PC2 queue complete: RQ4 ML-1M and RQ10 seed 2 finished
 ---- recent service log lines ----
-2026-12-31T02:41:14+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
-2026-12-31T03:12:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 2026-12-31T03:12:14+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
 2026-12-31T03:40:08+05:30 home systemd[1990]: Starting survey-kick.service - Start survey-queue if it is not running...
 2026-12-31T03:40:08+05:30 home systemd[1990]: Started survey-queue.service - Survey unattended queue (pc2).
 2026-12-31T03:40:08+05:30 home systemd[1990]: Finished survey-kick.service - Start survey-queue if it is not running.
 2026-12-31T03:40:20+05:30 home systemd[1990]: survey-queue.service: Consumed 20.882s CPU time.
 2026-12-31T03:43:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
+2026-12-31T03:43:14+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
+2026-12-31T04:14:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 ```
