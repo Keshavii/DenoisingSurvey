@@ -1,14 +1,14 @@
 # pc2 status
 
 ```
-pc2 (anurag@home)  2026-12-30 19:28:09 IST  up since 2026-12-27 20:32:30
+pc2 (anurag@home)  2026-12-30 19:59:09 IST  up since 2026-12-27 20:32:30
 code 6a15530f 16 Nov 20:44  linger yes  disk free 800G  ram used 3/62 GB swap 0 GB 
 gpu 0 %, 501 MiB, 24564 MiB, 42
 ---- services ----
   survey-kick.service          inactive dead
   survey-queue.service         inactive dead
   survey-snapshot.service      activating start
-  last snapshot: 2026-12-30 18:57:15 push ok (21be2669; pc2)
+  last snapshot: 2026-12-30 19:28:15 push ok (29aff14a; pc2)
 ALERT: could not fetch another PC's status over SSH (see ~/survey_snapshot.log)
 ---- gpu jobs ----
 ---- RQ4 (signal x treatment) ----
@@ -20,8 +20,8 @@ ALERT: could not fetch another PC's status over SSH (see ~/survey_snapshot.log)
   .done markers: 54  (s2_fmlp_yelp_i20_s2 s2_fmlp_yelp_i20_s3 s2_hsd_sports_and_outdoors_n0_s3 s2_fmlp_beauty_i10_s3 s2_hsd_beauty_i10_s2 s2_steam_sports_and_outdoors_i10_s2 s2_steam_sports_and_outdoors_i10_s3 s2_steam_yelp_i10_s2 s2_hsd_yelp_i20_s2 s2_hsd_sports_and_outdoors_i20_s3 s2_hsd_yelp_i10_s3 s2_hsd_sports_and_outdoors_n0_s2 s2_fmlp_beauty_i10_s2 s2_steam_yelp_i10_s3 s2_hsd_yelp_i10_s2 s2_fmlp_sports_and_outdoors_i10_s3 s2_fmlp_beauty_i20_s3 s2_steam_beauty_n0_s2 s2_fmlp_yelp_i10_s3 s2_fmlp_sports_and_outdoors_i20_s3 s2_steam_yelp_i20_s2 s2_steam_yelp_i20_s3 s2_steam_sports_and_outdoors_i20_s3 s2_fmlp_sports_and_outdoors_n0_s3 s2_steam_sports_and_outdoors_i20_s2 s2_hsd_sports_and_outdoors_i10_s2 s2_steam_beauty_n0_s3 s2_steam_beauty_i20_s2 s2_hsd_yelp_i20_s3 s2_steam_sports_and_outdoors_n0_s3 s2_steam_beauty_i10_s3 s2_hsd_sports_and_outdoors_i10_s3 s2_fmlp_beauty_n0_s3 s2_fmlp_yelp_i10_s2 s2_hsd_beauty_i20_s3 s2_hsd_beauty_n0_s2 s2_steam_yelp_n0_s3 s2_hsd_beauty_i20_s2 s2_steam_beauty_i10_s2 s2_steam_sports_and_outdoors_n0_s2 s2_fmlp_beauty_n0_s2 s2_fmlp_yelp_n0_s2 s2_hsd_yelp_n0_s3 s2_hsd_beauty_n0_s3 s2_hsd_beauty_i10_s3 s2_fmlp_sports_and_outdoors_i10_s2 s2_fmlp_beauty_i20_s2 s2_hsd_sports_and_outdoors_i20_s2 s2_steam_beauty_i20_s3 s2_fmlp_sports_and_outdoors_n0_s2 s2_hsd_yelp_n0_s2 s2_steam_yelp_n0_s2 s2_fmlp_yelp_n0_s3 s2_fmlp_sports_and_outdoors_i20_s2 )
   last lines of ~/rq10_seeds.log:
       STEAM         Yelp                 I20  s3  Recall@10 0.0563  NDCG@10 0.0303
-    2026-12-30 17:35:20 [rq10-stage2] stage 2 complete: 54 runs with results (table: /home/anurag/survey/rq10/results/stage2_summary.tsv)
-    2026-12-30 17:35:20 [rq10-seed2] stage 2 seed 2 finished with exit 0
+    2026-12-30 19:36:20 [rq10-stage2] stage 2 complete: 54 runs with results (table: /home/anurag/survey/rq10/results/stage2_summary.tsv)
+    2026-12-30 19:36:20 [rq10-seed2] stage 2 seed 2 finished with exit 0
   stage 2 (full ranking, Recall@10 / NDCG@10):
     method    dataset              level                seed  recall10  ndcg10  source                            
     FMLP-Rec  Beauty               N0                   2     0.0562    0.0294  logs/run_s2_fmlp_beauty_n0_s2.log 
@@ -134,28 +134,28 @@ ALERT: could not fetch another PC's status over SSH (see ~/survey_snapshot.log)
     s2_hsd_yelp_i20_s3	0	23	7957
     s2_steam_yelp_i20_s3	0	214	19216
 ---- queue log (~/survey_queue.log) ----
-  2026-12-30 17:35:15   retry pass: failed jobs of configs/rq4/jobs_tune_here.csv, one at a time
+  2026-12-30 19:36:15   retry pass: failed jobs of configs/rq4/jobs_tune_here.csv, one at a time
   0 jobs to run, 273 already done
-  2026-12-30 17:35:15 6 picks
+  2026-12-30 19:36:15 6 picks
   91 cells picked -> /home/anurag/survey/rq1/configs/rq4/best.json; incomplete: yelp|L1|drop (0/3), yelp|L1|reweight (0/3), yelp|L1|relabel (0/3), yelp|L1|resampl
   91 ml1m picks -> configs/rq4/picks_ml1m.json
-  2026-12-30 17:35:15 7 finals [ml1m] seeds [all]
+  2026-12-30 19:36:15 7 finals [ml1m] seeds [all]
   831 of 837 jobs kept (datasets ml1m)
   0 jobs to run, 831 already done
   kept the logs of 0 failed jobs in logs/rq4_final/failed
-  2026-12-30 17:35:16   retry pass: failed jobs of configs/rq4/jobs_final_ml1m.csv, one at a time
+  2026-12-30 19:36:15   retry pass: failed jobs of configs/rq4/jobs_final_ml1m.csv, one at a time
   0 jobs to run, 831 already done
-  2026-12-30 17:35:16 RQ4 done [ml1m] seeds [all]
-  2026-12-30 17:35:16 [pc2-queue] RQ4 ML-1M finished
-  2026-12-30 17:35:16 [pc2-queue] RQ10 noise seed 2 (log ~/rq10_seeds.log, peer aura1@10.100.97.71)
-  2026-12-30 17:35:20 [pc2-queue] PC2 queue complete: RQ4 ML-1M and RQ10 seed 2 finished
+  2026-12-30 19:36:16 RQ4 done [ml1m] seeds [all]
+  2026-12-30 19:36:16 [pc2-queue] RQ4 ML-1M finished
+  2026-12-30 19:36:16 [pc2-queue] RQ10 noise seed 2 (log ~/rq10_seeds.log, peer aura1@10.100.97.71)
+  2026-12-30 19:36:20 [pc2-queue] PC2 queue complete: RQ4 ML-1M and RQ10 seed 2 finished
 ---- recent service log lines ----
-2026-12-30T17:35:20+05:30 home systemd[1990]: survey-queue.service: Consumed 20.929s CPU time.
-2026-12-30T17:55:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
-2026-12-30T17:55:15+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
-2026-12-30T18:26:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
-2026-12-30T18:26:15+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
-2026-12-30T18:57:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 2026-12-30T18:57:15+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
 2026-12-30T19:28:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
+2026-12-30T19:28:15+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
+2026-12-30T19:36:08+05:30 home systemd[1990]: Starting survey-kick.service - Start survey-queue if it is not running...
+2026-12-30T19:36:08+05:30 home systemd[1990]: Started survey-queue.service - Survey unattended queue (pc2).
+2026-12-30T19:36:08+05:30 home systemd[1990]: Finished survey-kick.service - Start survey-queue if it is not running.
+2026-12-30T19:36:20+05:30 home systemd[1990]: survey-queue.service: Consumed 20.884s CPU time.
+2026-12-30T19:59:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 ```
