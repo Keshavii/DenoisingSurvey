@@ -6430,3 +6430,10 @@ tar: Child returned status 1
 tar: Error is not recoverable: exiting now
 2026-12-31 21:48:13 relay pc3 FAILED (ssh aura1@10.100.97.71)
 2026-12-31 21:48:15 push ok (77a9497c; pc2)
+ssh: connect to host 10.100.97.71 port 22: No route to host
+
+gzip: stdin: unexpected end of file
+tar: Child returned status 1
+tar: Error is not recoverable: exiting now
+2026-12-31 22:19:12 relay pc3 FAILED (ssh aura1@10.100.97.71)
+2026-12-31 22:19:16 push ok (ba6f49db; pc2)
