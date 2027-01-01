@@ -1,16 +1,17 @@
 # pc2 status
 
 ```
-pc2 (anurag@home)  2027-01-01 17:26:09 IST  up since 2026-12-27 20:32:30
-code 6a15530f 16 Nov 20:44  linger yes  disk free 799G  ram used 4/62 GB swap 0 GB 
-gpu 0 %, 370 MiB, 24564 MiB, 41
+pc2 (anurag@home)  2027-01-01 17:57:09 IST  up since 2026-12-27 20:32:30
+code 6a15530f 16 Nov 20:44  linger yes  disk free 799G  ram used 5/62 GB swap 0 GB 
+gpu 0 %, 502 MiB, 24564 MiB, 41
 ---- services ----
   survey-kick.service          inactive dead
-  survey-queue.service         inactive dead
+  survey-queue.service         active running
   survey-snapshot.service      activating start
-  last snapshot: 2027-01-01 16:55:14 push ok (5be5ea65; pc2)
+  last snapshot: 2027-01-01 17:26:14 push ok (13eba7a5; pc2)
 ALERT: could not fetch another PC's status over SSH (see ~/survey_snapshot.log)
 ---- gpu jobs ----
+  00:00       python -m rq1kit.rq4 --make_ref --data data/ml1m --train_file train.tsv --lr 0.001 --reg 1e-05 --run_dir runs/rq4_prep/
 ---- RQ4 (signal x treatment) ----
   tune ml1m: 273/273 done, 0 failed so far
   picks: picks_ml1m.json (91 cells)
@@ -134,12 +135,6 @@ ALERT: could not fetch another PC's status over SSH (see ~/survey_snapshot.log)
     s2_hsd_yelp_i20_s3	0	23	7957
     s2_steam_yelp_i20_s3	0	214	19216
 ---- queue log (~/survey_queue.log) ----
-  2027-01-01 15:57:15   retry pass: failed jobs of configs/rq4/jobs_tune_here.csv, one at a time
-  0 jobs to run, 273 already done
-  2027-01-01 15:57:15 6 picks
-  91 cells picked -> /home/anurag/survey/rq1/configs/rq4/best.json; incomplete: yelp|L1|drop (0/3), yelp|L1|reweight (0/3), yelp|L1|relabel (0/3), yelp|L1|resampl
-  91 ml1m picks -> configs/rq4/picks_ml1m.json
-  2027-01-01 15:57:15 7 finals [ml1m] seeds [all]
   831 of 837 jobs kept (datasets ml1m)
   0 jobs to run, 831 already done
   kept the logs of 0 failed jobs in logs/rq4_final/failed
@@ -149,13 +144,19 @@ ALERT: could not fetch another PC's status over SSH (see ~/survey_snapshot.log)
   2027-01-01 15:57:16 [pc2-queue] RQ4 ML-1M finished
   2027-01-01 15:57:16 [pc2-queue] RQ10 noise seed 2 (log ~/rq10_seeds.log, peer aura1@10.100.97.71)
   2027-01-01 15:57:20 [pc2-queue] PC2 queue complete: RQ4 ML-1M and RQ10 seed 2 finished
+  2027-01-01 17:57:08 [pc2-queue] start, code 6a15530f
+  2027-01-01 17:57:08 RQ4 start: datasets [ml1m], tune 1, final seeds [all], picks from this PC
+  2027-01-01 17:57:08 1 clean base and MF-BPR on it
+  2027-01-01 17:57:08 2 noise files
+  2027-01-01 17:57:08 3 LLM item profiles for R4
+  2027-01-01 17:57:08 4 reference models and Llama scores (ML-1M)
 ---- recent service log lines ----
-2027-01-01T15:57:08+05:30 home systemd[1990]: Started survey-queue.service - Survey unattended queue (pc2).
-2027-01-01T15:57:08+05:30 home systemd[1990]: Finished survey-kick.service - Start survey-queue if it is not running.
-2027-01-01T15:57:20+05:30 home systemd[1990]: survey-queue.service: Consumed 20.886s CPU time.
-2027-01-01T16:24:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
-2027-01-01T16:24:14+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
 2027-01-01T16:55:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 2027-01-01T16:55:14+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
 2027-01-01T17:26:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
+2027-01-01T17:26:14+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
+2027-01-01T17:57:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
+2027-01-01T17:57:08+05:30 home systemd[1990]: Starting survey-kick.service - Start survey-queue if it is not running...
+2027-01-01T17:57:08+05:30 home systemd[1990]: Started survey-queue.service - Survey unattended queue (pc2).
+2027-01-01T17:57:08+05:30 home systemd[1990]: Finished survey-kick.service - Start survey-queue if it is not running.
 ```
