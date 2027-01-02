@@ -7018,3 +7018,10 @@ fatal: unable to access 'https://github.com/Keshavii/DenoisingSurvey.git/': Recv
 fatal: unable to access 'https://github.com/Keshavii/DenoisingSurvey.git/': Recv failure: Connection reset by peer
 fatal: unable to access 'https://github.com/Keshavii/DenoisingSurvey.git/': Recv failure: Connection reset by peer
 2027-01-02 16:45:09 push FAILED after 3 tries (credentials? network?)
+ssh: connect to host 10.100.97.71 port 22: No route to host
+
+gzip: stdin: unexpected end of file
+tar: Child returned status 1
+tar: Error is not recoverable: exiting now
+2027-01-02 17:12:13 relay pc3 FAILED (ssh aura1@10.100.97.71)
+2027-01-02 17:12:15 push ok (1e800940; pc2)

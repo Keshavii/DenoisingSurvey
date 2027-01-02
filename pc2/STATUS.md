@@ -1,7 +1,7 @@
 # pc2 status
 
 ```
-pc2 (anurag@home)  2027-01-02 17:12:09 IST  up since 2026-12-27 20:32:30
+pc2 (anurag@home)  2027-01-02 17:43:09 IST  up since 2026-12-27 20:32:30
 code 6a15530f 16 Nov 20:44  linger yes  disk free 800G  ram used 5/62 GB swap 0 GB 
 gpu Failed to initialize NVML: Driver/library version mismatch
 NVML library version: 595.112
@@ -9,8 +9,8 @@ NVML library version: 595.112
   survey-kick.service          inactive dead
   survey-queue.service         inactive dead
   survey-snapshot.service      activating start
-  last snapshot: 2027-01-02 16:45:09 push FAILED after 3 tries (credentials? network?)
-ALERT: GitHub snapshot is failing (see ~/survey_snapshot.log)
+  last snapshot: 2027-01-02 17:12:15 push ok (1e800940; pc2)
+ALERT: could not fetch another PC's status over SSH (see ~/survey_snapshot.log)
 ---- gpu jobs ----
 ---- RQ4 (signal x treatment) ----
   tune ml1m: 273/273 done, 0 failed so far
@@ -151,12 +151,12 @@ ALERT: GitHub snapshot is failing (see ~/survey_snapshot.log)
   2027-01-02 16:07:15 [pc2-queue] RQ10 noise seed 2 (log ~/rq10_seeds.log, peer aura1@10.100.97.71)
   2027-01-02 16:07:20 [pc2-queue] PC2 queue complete: RQ4 ML-1M and RQ10 seed 2 finished
 ---- recent service log lines ----
-2027-01-02T16:07:20+05:30 home systemd[1990]: survey-queue.service: Consumed 20.801s CPU time.
-2027-01-02T16:10:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 2027-01-02T16:10:14+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
 2027-01-02T16:41:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 2027-01-02T16:45:09+05:30 home systemd[1990]: survey-snapshot.service: Main process exited, code=exited, status=1/FAILURE
 2027-01-02T16:45:09+05:30 home systemd[1990]: survey-snapshot.service: Failed with result 'exit-code'.
 2027-01-02T16:45:09+05:30 home systemd[1990]: Failed to start survey-snapshot.service - Survey status and results to GitHub (branch status).
 2027-01-02T17:12:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
+2027-01-02T17:12:15+05:30 home systemd[1990]: Finished survey-snapshot.service - Survey status and results to GitHub (branch status).
+2027-01-02T17:43:08+05:30 home systemd[1990]: Starting survey-snapshot.service - Survey status and results to GitHub (branch status)...
 ```
