@@ -7046,3 +7046,11 @@ tar: Child returned status 1
 tar: Error is not recoverable: exiting now
 2027-01-02 18:45:12 relay pc3 FAILED (ssh aura1@10.100.97.71)
 2027-01-02 18:45:14 push ok (4a4f3b94; pc2)
+ssh: connect to host 10.100.97.71 port 22: No route to host
+
+gzip: stdin: unexpected end of file
+tar: Child returned status 1
+tar: Error is not recoverable: exiting now
+2027-01-02 19:16:13 relay pc3 FAILED (ssh aura1@10.100.97.71)
+fatal: unable to access 'https://github.com/Keshavii/DenoisingSurvey.git/': Recv failure: Connection reset by peer
+2027-01-02 19:16:51 push ok (dcaf3124; pc2)
